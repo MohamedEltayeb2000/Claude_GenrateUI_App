@@ -43,7 +43,7 @@ export function MainContent({ user, project }: MainContentProps) {
               <div className="h-full flex flex-col bg-card">
                 {/* Chat Header */}
                 <div className="h-14 flex items-center px-6 border-b border-border">
-                  <h1 className="text-lg font-semibold text-foreground tracking-tight">React Component Generator</h1>
+                  <h1 className="text-lg font-semibold text-foreground tracking-tight">Hello Mohamed</h1>
                 </div>
 
                 {/* Chat Content */}
