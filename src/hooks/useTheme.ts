@@ -10,16 +10,24 @@ import {
 } from "@/lib/theme";
 
 export function useTheme() {
-  // The inline script in the document head already set the class before
-  // hydration; read the same source of truth here so the client matches it.
-  const [theme, setTheme] = useState<Theme>(
-    () => getStoredTheme() ?? getSystemTheme()
-  );
+  // Start with a fixed value so the server-rendered markup and the client's
+  // first render match exactly (avoids a hydration mismatch on aria-label /
+  // title). The inline script in the document head already applied the real
+  // theme's class before hydration, so the toggle icon is correct on first
+  // paint regardless; we sync this state to the real theme right after mount.
+  const [theme, setTheme] = useState<Theme>("light");
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setTheme(getStoredTheme() ?? getSystemTheme());
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
     applyTheme(theme);
     window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-  }, [theme]);
+  }, [theme, mounted]);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
